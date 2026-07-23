@@ -1,0 +1,797 @@
+@font-face {
+    font-family: 'Arabico';
+    src: url('./fonts/Arabico.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Arabian';
+  src: url('./fonts/XXII\ ARABIAN-ONENIGHTSTAND.ttf') format('truetype');
+}
+
+:root{
+    --fnd1: #0e0b07; /*body, .header, .footer*/
+    --fnd2: #1a1208; /*.horarios, .multimedia*/
+    --fnd3: #231608; /*.sobre-festival*/
+    --pcp1: #c9a84c; /*h1, h2, títulos de sección, nav links activos, botón Reservar*/
+    --pcp2: #e8c87a; /*h3, h4, subtítulos, hover de links*/
+    --pcp3: #8b4513; /*bordes de tarjetas, detalles decorativos, thead de tablas*/
+    --txt1: #f5e6c8; /*párrafos, texto general, li, td*/
+    --txt2: #a89070; /*textos secundarios, caption, small, copyright*/
+    --txt3: #ffffff ; /*texto dentro del botón Reservar*/
+    --trj1: #2a1e0e; /*.tarjetas-chef, .tarjetas-platos, .tarjetas-catas*/
+    --trj2: #3a2a10; /*hover de tarjetas, .atras de flip cards*/
+    --trj3: #c9a84c33; /*border de tarjetas, separadores, líneas decorativas*/
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--fnd1);
+    font-family: 'Arabian', serif;
+    color: var(--txt1);
+    line-height: 1.5;
+}
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--fnd1);
+    z-index: 1000;
+    padding: 15px 30px;
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav img{
+    width: 80px;
+    height: 40px;
+    border-radius: 40px;
+}
+
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a{
+    color: var(--pcp1);
+    text-decoration: none;
+    font-family: 'Arabico';
+    font-size: 1rem;
+}
+
+/* ================ SECCION PRINCIPAL ================*/
+.principal{
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.principal img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+.principal h1{
+    position: relative;
+    z-index: 1;
+    color: var(--pcp1);
+    font-size: 5rem;
+    font-family: 'Arabian';
+}
+
+.principal p{
+    position: relative;
+    z-index: 1;
+    color: var(--txt1);
+    font-size: 1.5rem;
+    font-family: 'Arabian';
+}
+
+/* ================ SECCION HORARIOS ================*/
+.horarios{
+    background-color: var(--fnd2);
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.titulo-horario h2{
+    color: var(--pcp2);
+    font-size: 3rem;
+    margin-bottom: 40px; 
+}
+
+.eventos, .talleres{
+    margin-bottom: 40px
+}
+
+.horarios h3{
+    color: var(--pcp2);
+    margin-bottom: 15px;
+}
+
+table{
+    width: 100%;
+    border: 2px solid var(--trj3);
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table caption{
+    font-size: 1.1rem;
+    font-family: 'Arabico';
+}
+
+thead th{
+    background-color: var(--pcp3);
+    color: var(--txt1);
+    padding: 8px;
+    font-family: 'Arabico';
+}
+
+tbody td{
+    color: var(--txt1);
+    padding: 12px;
+    border: 2px solid var(--trj3);
+}
+
+tbody tr{
+    font-family: 'Arabian';
+}
+
+/* ================ SECCION SOBRE FESTIVAL ================*/
+.sobre-festival{
+    background-color: var(--fnd3);
+    padding: 60px 40px;
+    padding-left: 60px;
+}
+
+.titulo-sobre-festival h2{
+    color: var(--pcp1);
+    font-size: 3rem;
+    text-align: center;
+}
+
+.titulo-sobre-festival p{
+    color: var(--txt1);
+    text-align: center;
+    margin-bottom: 40px;
+    font-family: 'Arabico';
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.introduccion{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.introduccion img{
+    width: 220px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.introduccion-txt{
+    text-align: left;
+    max-width: 600px;
+}
+
+.introduccion-txt h3{
+    color: var(--pcp2);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.introduccion-txt p{
+    color: var(--txt1);
+    line-height: 1.8;
+    font-family: 'Arabico';
+    font-size: 0.95rem;
+}
+
+.encontrar{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.encontrar h3{
+    color: var(--pcp2);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.encontrar p{
+    color: var(--txt1);
+    line-height: 1.8;
+    font-family: 'Arabico';
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sub-encontrar{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'Arabico';
+    border-left: 3px solid var(--pcp3);
+    padding-left: 15px;
+}
+
+.sub-encontrar li{
+    color: var(--txt1);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.pie-pagina-festival{
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--pcp2);
+    margin-top: 30px;
+    font-style: italic;
+}
+
+/* ================ SECCION MULTIMEDIA ================*/
+.multimedia{
+    background-color: var(--fnd2);
+    padding: 60px 40px;
+    overflow: hidden;
+}
+
+.titulo-multimedia h2{
+    color: var(--pcp1);
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contenedor-multimedia{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 40px;
+}
+
+/* ===== CARRUSEL CHEF ===== */
+.chef {
+    overflow: hidden;
+    width: 100%;
+}
+
+.carrusel-chef {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+}
+
+.carrusel-chef:hover {
+    animation-play-state: paused;
+}
+
+article.tarjetas-chef {
+    background-color: var(--trj1);
+    border: 1px solid var(--trj3);
+    border-radius: 15px;
+    padding: 20px;
+    width: 260px;
+    height: 320px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+article.tarjetas-chef:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px var(--trj3);
+}
+
+.contenedor-tarjeta-chef {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+article.tarjetas-chef.volteada .contenedor-tarjeta-chef {
+    transform: rotateY(180deg);
+}
+
+.frente, .atras {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.frente img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.frente h3 {
+    color: var(--pcp1);
+    text-align: center;
+}
+
+.atras {
+    transform: rotateY(180deg);
+    background-color: var(--trj2);
+    overflow-y: auto;
+}
+
+.atras h3 {
+    color: var(--pcp1);
+    margin-bottom: 8px;
+}
+
+.atras p {
+    color: var(--pcp1);
+    font-size: 0.85rem;
+    font-family: 'Arabico';
+}
+
+.tecnicas li {
+    color: var(--txt1);
+    font-size: 0.8rem;
+    font-family: 'Arabico';
+    list-style: disc;
+    margin-left: 15px;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.contenedor-tarjeta-chef{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+article.tarjetas-chef.volteada .contenedor-tarjeta-chef{
+    transform: rotateY(180deg);
+}
+
+.frente, .atras{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.atras{
+    transform: rotateY(180deg);
+    background-color: var(--trj2);
+    overflow: auto;
+}
+
+.atras h3{
+    color: var(--pcp1);
+    margin-bottom: 8px;
+}
+
+.atras p{
+    color: var(--txt1);
+    font-size: 0.85rem;
+    font-family: 'Arabico';
+}
+
+.tecnicas li{
+    color: var(--txt1);
+    font-size: 0.8rem;
+    font-family: 'Arabico';
+    list-style: disc;
+    margin-left: 15px;
+}
+
+/* ===== VIDEO AMBIENTE ===== */
+.ambiente{
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: var(--trj1);
+}
+.ambiente video{
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+/* ===== CARRUSEL PLATOS Y CATAS ===== */
+.platos, .catas{
+    overflow: hidden;
+    width: 100%;
+}
+
+.contenedor-tarjetas-platos .frente p{
+    text-align: center;
+    color: var(--pcp1);
+    font-size: 1rem;
+}
+
+.contenedor-tarjetas-platos .atras p{
+    font-family: 'Arabico';
+}
+
+.contenedor-tarjetas-platos .atras h4{
+    color: var(--pcp1);
+}
+
+.carrusel-platos, .carrusel-catas{
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.carrusel-platos:hover{
+    animation-play-state: paused;
+}
+
+ .carrusel-catas:hover{
+    animation-play-state: paused;
+}
+
+article.tarjetas-platos, article.tarjetas-catas{
+    background-color: var(--trj1);
+    border: 1px solid var(--trj3);
+    border-radius: 15px;
+    padding: 20px;
+    width: 260px;
+    height: 320px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+article.tarjetas-platos:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px var(--trj3);
+}
+
+article.tarjetas-catas:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px var(--trj3);
+}
+
+.contenedor-tarjetas-platos{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+article.tarjetas-platos.volteada .contenedor-tarjetas-platos{
+    transform: rotateY(180deg);
+}
+
+.contenedor-tarjetas-catas {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedor-tarjetas-catas img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.contenedor-tarjetas-catas h3 {
+    color: var(--pcp1);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.contenedor-tarjetas-catas p {
+    color: var(--txt1);
+    font-size: 0.85rem;
+    font-family: 'Arabico';
+    text-align: center;
+}
+
+/* ================ FOOTER ================*/
+.footer{
+    background-color:  var(--fnd1);
+    padding: 60px 40px;
+}
+
+.contenedor-footer{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.footer-inicio{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-titulo h2{
+    color: var(--pcp1);
+    font-size: 2rem;
+}
+
+.footer-titulo h4{
+    color: var(--pcp2);
+    font-size: 0.9rem;
+}
+
+.footer-redesociales{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.footer-redesociales img{
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+
+#button-reservar{
+    background-color: var(--pcp1);
+    color: var(--fnd1);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    cursor: pointer;
+    font-family: 'Arabico';
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#button-reservar:hover{
+    background-color: var(--pcp2);
+}
+
+.footer-medio{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-link h4{
+    color: var(--pcp1);
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.footer-link a{
+    color: var(--txt2);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.footer-link ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-link a:hover{
+    color: var(--pcp2);
+}
+
+.footer-fin{
+    border-top: 1px solid var(--trj3);
+    padding-top: 20px;
+    text-align: center;
+}
+
+.copyright small{
+    display: block;
+    color: var(--txt2);
+    font-size: 0.85rem;
+}
+
+/* ====================== @MEDIA MOBILE ====================== */
+@media (max-width: 768px) {
+
+    body {
+        padding: 0;
+    }
+
+    /* NAV */
+    header {
+        padding: 10px 15px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    nav img {
+        width: 60px;
+        height: 30px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.8rem;
+    }
+
+    /* PRINCIPAL */
+    .principal h1 {
+        font-size: 2.5rem;
+    }
+
+    .principal p {
+        font-size: 1rem;
+        padding: 0 20px;
+    }
+
+    /* HORARIOS */
+    .horarios {
+        padding: 40px 20px;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+
+    thead th {
+        padding: 6px;
+    }
+
+    /* SOBRE FESTIVAL */
+    .sobre-festival {
+        padding: 40px 20px;
+    }
+
+    .introduccion {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .introduccion-txt {
+        text-align: center;
+    }
+
+    .introduccion-txt h3 {
+        text-align: center;
+    }
+
+    .introduccion img {
+        width: 150px;
+    }
+
+    /* MULTIMEDIA */
+    .multimedia {
+        padding: 40px 20px;
+    }
+
+    .contenedor-multimedia {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    article.tarjetas-chef,
+    article.tarjetas-platos,
+    article.tarjetas-catas {
+        width: 220px;
+        height: 280px;
+    }
+
+    .frente img,
+    .contenedor-tarjetas-catas img {
+        height: 140px;
+    }
+
+    .ambiente video {
+        height: 220px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 40px 20px;
+    }
+
+    .footer-inicio {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .footer-medio {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-titulo h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ====================== @MEDIA DESKTOP ====================== */
+@media (min-width: 1024px) {
+
+    .principal h1 {
+        font-size: 6rem;
+    }
+
+    .contenedor-multimedia {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-medio {
+        justify-content: space-between;
+    }
+
+    article.tarjetas-chef,
+    article.tarjetas-platos,
+    article.tarjetas-catas {
+        width: 260px;
+        height: 320px;
+    }
+}
